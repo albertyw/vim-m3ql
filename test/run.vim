@@ -2,7 +2,8 @@
 " Run with: vim -Nu NONE -i NONE -es -S test/run.vim
 
 let s:root = expand('<sfile>:p:h:h')
-let &runtimepath = s:root . ',' . &runtimepath
+" Only load this plugin and Vim's own runtime, not user config like ~/.vim
+let &runtimepath = s:root . ',' . $VIMRUNTIME
 filetype on
 syntax on
 
