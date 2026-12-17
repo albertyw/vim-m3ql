@@ -96,6 +96,8 @@ call s:Check('m3qlString', 'fetch name:x | alias "a # b sumSeries"', '"a # b sum
 call s:Check('m3qlString', 'fetch name:x | alias ""', '""')
 call s:Check('m3qlFunction', 'fetch name:x | alias "a" | sumSeries', 'sumSeries')
 call s:Check('m3qlComment', 'fetch name:x # "a"', '# "a"')
+call s:Check('m3qlString', ['fetch name:x | alias "a', 'b # c"', 'sumSeries'], 'b # c"')
+call s:Check('m3qlFunction', ['fetch name:x | alias "a', 'b # c"', 'sumSeries'], 'sumSeries')
 
 " Comments
 call s:Check('m3qlComment', '# a comment fetch sumSeries', '# a comment fetch sumSeries')

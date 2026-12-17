@@ -104,6 +104,9 @@ syn match m3qlOperator '\%(\%(^\|[|(=;]\)\s*\)\@<=\%(<=\|<\|==\|!=\|>=\|>\)'
 syn match m3qlComment "#.*$" contains=m3qlTodo
 syn region m3qlString start='"' end='"'
 
+" Strings can span lines and M3QL files are small, so parse from the start
+syn sync fromstart
+
 " Set syntax
 let b:current_syntax = 'm3ql'
 
