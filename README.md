@@ -19,4 +19,16 @@ git clone git@github.com:albertyw/vim-m3ql
  - The M3QL parsing expression grammar (PEG) is [defined by M3](https://github.com/m3db/m3/blob/master/src/query/parser/m3ql/grammar.peg)
  - M3QL defines [a list of supported functions](https://github.com/m3db/m3/blob/master/site/content/architecture/m3query/functions.md)
 
-Testing done by the [vint](https://github.com/Vimjas/vint) vimscript linter.
+## Testing
+
+Vimscript is linted by [vint](https://github.com/Vimjas/vint):
+
+```bash
+vint */*.vim
+```
+
+Syntax highlighting is tested by running Vim headlessly:
+
+```bash
+vim -Nu NONE -i NONE -es -S test/run.vim
+```
