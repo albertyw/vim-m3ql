@@ -8,3 +8,9 @@ steps:
     commands:
       - pip install setuptools==81.0.0 vim-vint==0.3.21
       - vint */*.vim
+
+  - name: Test Syntax
+    image: alpine:3
+    commands:
+      - apk add --no-cache vim
+      - vim -Nu NONE -i NONE -es -S test/run.vim
