@@ -7,22 +7,31 @@ let &runtimepath = s:root . ',' . $VIMRUNTIME
 filetype on
 syntax on
 
-" Assert that every character of the first occurrence of needle in text is
-" highlighted with the syntax group expected ('' for no highlighting).
+" Assert that every character of the nth (default first) occurrence of needle
+" in text is highlighted with the syntax group expected ('' for no
+" highlighting).  text is a string or a list of lines.
 " Each case gets a fresh buffer so syntax state cannot leak between cases.
-function! s:Check(expected, text, needle) abort
+function! s:Check(expected, text, needle, ...) abort
+    let l:lines = type(a:text) == type([]) ? a:text : [a:text]
+    let l:remaining = get(a:, 1, 1)
     enew!
     setlocal bufhidden=wipe filetype=m3ql
-    call setline(1, a:text)
-    let l:start = stridx(a:text, a:needle)
-    if l:start < 0
-        call add(v:errors, printf('%s: needle %s not found', string(a:text), string(a:needle)))
-        return
-    endif
-    for l:col in range(l:start + 1, l:start + len(a:needle))
-        let l:actual = synIDattr(synID(1, l:col, 1), 'name')
-        call assert_equal(a:expected, l:actual, printf('%s at col %d of %s', string(a:needle), l:col, string(a:text)))
+    call setline(1, l:lines)
+    for l:lnum in range(1, len(l:lines))
+        let l:start = stridx(l:lines[l:lnum - 1], a:needle)
+        while l:start >= 0
+            let l:remaining -= 1
+            if l:remaining == 0
+                for l:col in range(l:start + 1, l:start + len(a:needle))
+                    let l:actual = synIDattr(synID(l:lnum, l:col, 1), 'name')
+                    call assert_equal(a:expected, l:actual, printf('%s at %d:%d of %s', string(a:needle), l:lnum, l:col, string(a:text)))
+                endfor
+                return
+            endif
+            let l:start = stridx(l:lines[l:lnum - 1], a:needle, l:start + 1)
+        endwhile
     endfor
+    call add(v:errors, printf('%s: needle %s not found', string(a:text), string(a:needle)))
 endfunction
 
 " Filetype detection
@@ -49,6 +58,22 @@ call s:Check('m3qlOperator', 'fetch name:x | < 5', '<')
 " Function names only match whole words, case sensitively
 call s:Check('', 'fetch name:requests | sumSeriesX', 'sumSeriesX')
 call s:Check('', 'fetch name:requests | SumSeries', 'SumSeries')
+
+" Functions are recognized wherever an expression can start
+call s:Check('m3qlFunction', '  fetch name:x', 'fetch')
+call s:Check('m3qlFunction', 'fetch name:x | asPercent (fetch name:y)', 'fetch', 2)
+call s:Check('m3qlFunction', 'm=sumSeries; fetch name:x | m', 'sumSeries')
+call s:Check('m3qlFunction', 'm=(fetch name:x);fetch name:y', 'fetch', 2)
+call s:Check('m3qlFunction', ['fetch name:x', '  | sumSeries'], 'sumSeries')
+call s:Check('m3qlFunction', ['fetch name:x |', '  sumSeries'], 'sumSeries')
+call s:Check('m3qlOperator', 'fetch name:x|>=5', '>=')
+
+" Function names elsewhere are not highlighted
+call s:Check('', 'fetch name:count', 'count')
+call s:Check('', 'fetch name:x.count', 'count')
+call s:Check('', 'fetch name:x | alias fetch', 'fetch', 2)
+call s:Check('', 'fetch name:x | sort max', 'max')
+call s:Check('', 'fetch count:x', 'count')
 
 " Tag names, plain values, and macro names are not highlighted
 call s:Check('', 'fetch name:requests', 'name')
