@@ -38,6 +38,14 @@ call s:Check('m3qlFunction', 'fetch name:requests | transformNull 0 | gt 5', 'gt
 call s:Check('m3qlFunction', 'fetch name:x | eq 5', 'eq')
 call s:Check('m3qlFunction', 'fetch name:requests | aliasByTags name', 'aliasByTags')
 
+" Operator functions
+call s:Check('m3qlOperator', 'fetch name:x | == 5', '==')
+call s:Check('m3qlOperator', 'fetch name:x | != 5', '!=')
+call s:Check('m3qlOperator', 'fetch name:x | >= 5', '>=')
+call s:Check('m3qlOperator', 'fetch name:x | > 5', '>')
+call s:Check('m3qlOperator', 'fetch name:x | <= 5', '<=')
+call s:Check('m3qlOperator', 'fetch name:x | < 5', '<')
+
 " Function names only match whole words, case sensitively
 call s:Check('', 'fetch name:requests | sumSeriesX', 'sumSeriesX')
 call s:Check('', 'fetch name:requests | SumSeries', 'SumSeries')

@@ -28,18 +28,14 @@ syn keyword m3qlFunction derivative
 syn keyword m3qlFunction diff
 syn keyword m3qlFunction divideSeries
 syn keyword m3qlFunction eq
-syn keyword m3qlFunction ==
 syn keyword m3qlFunction ne
-syn keyword m3qlFunction !=
 syn keyword m3qlFunction excludeByTag
 syn keyword m3qlFunction execute
 syn keyword m3qlFunction exec
 syn keyword m3qlFunction fallbackSeries
 syn keyword m3qlFunction fetch
 syn keyword m3qlFunction ge
-syn keyword m3qlFunction =>
 syn keyword m3qlFunction gt
-syn keyword m3qlFunction >
 syn keyword m3qlFunction head
 syn keyword m3qlFunction histogramCDF
 syn keyword m3qlFunction histogramPercentile
@@ -96,6 +92,8 @@ syn keyword m3qlTodo contained TODO FIXME XXX NOTE
 
 " Matches
 syn match m3qlSpecial '[=\(\)]'
+" Operator functions, from OperatorSymbols in grammar.peg
+syn match m3qlOperator '<=\|<\|==\|!=\|>=\|>'
 
 " Regions
 syn match m3qlComment "#.*$" contains=m3qlTodo
@@ -106,6 +104,7 @@ let b:current_syntax = 'm3ql'
 " Apply semantics
 hi def link m3qlFetch Statement
 hi def link m3qlFunction Statement
+hi def link m3qlOperator Statement
 hi def link m3qlComment Comment
 hi def link m3qlTodo Todo
 hi def link m3qlSpecial Special
