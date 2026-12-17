@@ -58,6 +58,11 @@ call s:Check('m3qlOperator', 'fetch name:x | < 5', '<')
 " Function names only match whole words, case sensitively
 call s:Check('', 'fetch name:requests | sumSeriesX', 'sumSeriesX')
 call s:Check('', 'fetch name:requests | SumSeries', 'SumSeries')
+call s:Check('', 'fetch name:x | sum.rate', 'sum.rate')
+call s:Check('', 'fetch name:x | max-foo', 'max-foo')
+call s:Check('', 'fetch name:x | sum/foo', 'sum/foo')
+call s:Check('', 'fetch name:x | sum\foo', 'sum\foo')
+call s:Check('m3qlFunction', 'fetch name:x|sum', 'sum')
 
 " Functions are recognized wherever an expression can start
 call s:Check('m3qlFunction', '  fetch name:x', 'fetch')
@@ -99,6 +104,8 @@ call s:Check('m3qlTodo', '# TODO fix this', 'TODO')
 call s:Check('m3qlTodo', '# FIXME fix this', 'FIXME')
 call s:Check('m3qlTodo', '# XXX fix this', 'XXX')
 call s:Check('m3qlTodo', '# NOTE fix this', 'NOTE')
+call s:Check('m3qlTodo', '# NOTE.', 'NOTE')
+call s:Check('m3qlTodo', '# TODO-123', 'TODO')
 call s:Check('', 'TODO', 'TODO')
 
 if empty(v:errors)

@@ -94,8 +94,9 @@ syn keyword m3qlTodo contained TODO FIXME XXX NOTE
 " Matches
 syn match m3qlSpecial '[=()]'
 " Functions are only recognized where an expression can start: at the start
-" of a line, or after a pipe, open parenthesis, macro definition, or semicolon
-syn match m3qlCall '\%(\%(^\|[|(=;]\)\s*\)\@<=\k\+' transparent contains=m3qlFunction
+" of a line, or after a pipe, open parenthesis, macro definition, or semicolon.
+" The word must not continue with other IdentifierChars, as in sum.rate
+syn match m3qlCall '\%(\%(^\|[|(=;]\)\s*\)\@<=\k\+\%(\k\|[.\-/\\]\)\@!' transparent contains=m3qlFunction
 " Operator functions, from OperatorSymbols in grammar.peg
 syn match m3qlOperator '\%(\%(^\|[|(=;]\)\s*\)\@<=\%(<=\|<\|==\|!=\|>=\|>\)'
 
