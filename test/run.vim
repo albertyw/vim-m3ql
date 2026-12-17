@@ -79,6 +79,7 @@ call s:Check('', 'fetch count:x', 'count')
 call s:Check('', 'fetch name:requests', 'name')
 call s:Check('', 'fetch name:requests', 'requests')
 call s:Check('', 'identifier=(fetch name:requests)', 'identifier')
+call s:Check('', 'fetch name:a\b', 'a\b')
 
 " Special characters
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '=')
