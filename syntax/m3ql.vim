@@ -97,6 +97,7 @@ syn match m3qlOperator '<=\|<\|==\|!=\|>=\|>'
 
 " Regions
 syn match m3qlComment "#.*$" contains=m3qlTodo
+syn region m3qlString start='"' end='"'
 
 " Set syntax
 let b:current_syntax = 'm3ql'
@@ -106,5 +107,6 @@ hi def link m3qlFetch Statement
 hi def link m3qlFunction Statement
 hi def link m3qlOperator Statement
 hi def link m3qlComment Comment
+hi def link m3qlString String
 hi def link m3qlTodo Todo
 hi def link m3qlSpecial Special

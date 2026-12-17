@@ -60,6 +60,12 @@ call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '=')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '(')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', ')')
 
+" Strings
+call s:Check('m3qlString', 'fetch name:x | alias "a # b sumSeries"', '"a # b sumSeries"')
+call s:Check('m3qlString', 'fetch name:x | alias ""', '""')
+call s:Check('m3qlFunction', 'fetch name:x | alias "a" | sumSeries', 'sumSeries')
+call s:Check('m3qlComment', 'fetch name:x # "a"', '# "a"')
+
 " Comments
 call s:Check('m3qlComment', '# a comment fetch sumSeries', '# a comment fetch sumSeries')
 call s:Check('m3qlComment', 'fetch name:requests # trailing', '# trailing')
