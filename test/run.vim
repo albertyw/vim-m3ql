@@ -4,7 +4,7 @@
 let s:root = expand('<sfile>:p:h:h')
 " Only load this plugin and Vim's own runtime, not user config like ~/.vim
 let &runtimepath = s:root . ',' . $VIMRUNTIME
-filetype on
+filetype plugin on
 syntax on
 
 " Assert that every character of the nth (default first) occurrence of needle
@@ -38,6 +38,13 @@ endfunction
 execute 'edit' fnameescape(tempname() . '.m3ql')
 call assert_equal('m3ql', &filetype)
 call assert_equal('m3ql', get(b:, 'current_syntax', ''))
+
+" Filetype plugin
+call assert_equal('# %s', &l:commentstring)
+call assert_equal(':#', &l:comments)
+setlocal filetype=
+call assert_notequal('# %s', &l:commentstring)
+call assert_notequal(':#', &l:comments)
 
 " Functions
 call s:Check('m3qlFunction', 'fetch name:requests', 'fetch')
@@ -80,10 +87,18 @@ call s:Check('', 'fetch name:x | alias fetch', 'fetch', 2)
 call s:Check('', 'fetch name:x | sort max', 'max')
 call s:Check('', 'fetch name:x | alias a<b', '<')
 call s:Check('', 'fetch name:x | alias a>=b', '>')
-call s:Check('', 'fetch count:x', 'count')
+call s:Check('m3qlKeywordArgument', 'fetch count:x', 'count')
 
-" Tag names, plain values, and macro names are not highlighted
-call s:Check('', 'fetch name:requests', 'name')
+" Keyword argument names
+call s:Check('m3qlKeywordArgument', 'fetch name:requests', 'name')
+call s:Check('m3qlKeywordArgument', 'fetch service.name:x', 'service.name')
+call s:Check('m3qlKeywordArgument', 'fetch name : x', 'name')
+call s:Check('m3qlKeywordArgument', ['fetch name:x', '  type:y'], 'type')
+call s:Check('m3qlKeywordArgument', 'fetch true:x', 'true')
+call s:Check('m3qlKeywordArgument', 'fetch false :x', 'false')
+call s:Check('', 'fetch name:x | aliasByTags name', 'name', 2)
+
+" Plain values and macro names are not highlighted
 call s:Check('', 'fetch name:requests', 'requests')
 call s:Check('', 'identifier=(fetch name:requests)', 'identifier')
 call s:Check('', 'fetch name:a\b', 'a\b')
@@ -92,6 +107,31 @@ call s:Check('', 'fetch name:a\b', 'a\b')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '=')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '(')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', ')')
+call s:Check('m3qlSpecial', 'fetch name:x | sumSeries', '|')
+call s:Check('m3qlSpecial', 'm=(fetch name:x); m', ';')
+call s:Check('m3qlSpecial', 'fetch name:x', ':')
+
+" Numbers
+call s:Check('m3qlNumber', 'fetch name:x | transformNull 0', '0')
+call s:Check('m3qlNumber', 'fetch name:x | gt 12.5', '12.5')
+call s:Check('m3qlNumber', 'fetch name:x | gt .5', '.5')
+call s:Check('m3qlNumber', 'fetch name:x | gt -3', '-3')
+call s:Check('m3qlNumber', 'fetch name:x | head limit:10', '10')
+call s:Check('m3qlNumber', 'fetch name:x | >=5', '5')
+call s:Check('m3qlNumber', 'fetch name:x |==5', '5')
+call s:Check('m3qlNumber', 'fetch name:x | <-1.5', '-1.5')
+call s:Check('', 'fetch name:value1', '1')
+call s:Check('', 'fetch name:1abc', '1')
+call s:Check('', 'fetch name:5*', '5')
+call s:Check('', 'fetch name:a-1', '-1')
+call s:Check('', 'fetch name:1.2.3', '1.2.3')
+
+" Booleans
+call s:Check('m3qlBoolean', 'fetch name:x | showTags true', 'true')
+call s:Check('m3qlBoolean', 'fetch name:x | showTags names:false', 'false')
+call s:Check('m3qlBoolean', 'fetch name:x | ==true', 'true')
+call s:Check('', 'fetch name:trueish', 'trueish')
+call s:Check('', 'fetch name:x.true', 'true')
 
 " Strings
 call s:Check('m3qlString', 'fetch name:x | alias "a # b sumSeries"', '"a # b sumSeries"')

@@ -7,12 +7,15 @@ Vim syntax highlighting for [M3](https://m3db.io/)'s query language (M3QL).
 ![Vim-M3QL Example](/screenshot.png)
 
 ## Installation
-I recommend using Vim 8 or later, which includes a native third-party package handler.  If you're using Vim >8, install this package with:
+I recommend using Vim 8 or later, which includes a native third-party package handler.  If you're using Vim 8 or later, install this package with:
 
 ```bash
+mkdir -p ~/.vim/pack/$YOUR_DIRECTORY/start/
 cd ~/.vim/pack/$YOUR_DIRECTORY/start/
 git clone git@github.com:albertyw/vim-m3ql
 ```
+
+For Neovim, use `~/.local/share/nvim/site/pack/$YOUR_DIRECTORY/start/` instead.
 
 ## M3QL References
  - M3 is from https://github.com/m3db/m3
