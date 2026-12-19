@@ -4,7 +4,7 @@
 let s:root = expand('<sfile>:p:h:h')
 " Only load this plugin and Vim's own runtime, not user config like ~/.vim
 let &runtimepath = s:root . ',' . $VIMRUNTIME
-filetype on
+filetype plugin on
 syntax on
 
 " Assert that every character of the nth (default first) occurrence of needle
@@ -38,6 +38,13 @@ endfunction
 execute 'edit' fnameescape(tempname() . '.m3ql')
 call assert_equal('m3ql', &filetype)
 call assert_equal('m3ql', get(b:, 'current_syntax', ''))
+
+" Filetype plugin
+call assert_equal('# %s', &l:commentstring)
+call assert_equal(':#', &l:comments)
+setlocal filetype=
+call assert_notequal('# %s', &l:commentstring)
+call assert_notequal(':#', &l:comments)
 
 " Functions
 call s:Check('m3qlFunction', 'fetch name:requests', 'fetch')
