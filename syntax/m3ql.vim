@@ -99,6 +99,10 @@ syn match m3qlSpecial '[=()|;:]'
 syn match m3qlCall '\%(\%(^\|[|(=;]\)\s*\)\@<=\k\+\%(\k\|[.\-/\\]\)\@!' transparent contains=m3qlFunction
 " Operator functions, from OperatorSymbols in grammar.peg
 syn match m3qlOperator '\%(\%(^\|[|(=;]\)\s*\)\@<=\%(<=\|<\|==\|!=\|>=\|>\)'
+" Numbers and booleans are separate tokens, not parts of patterns like value1
+" or glob patterns like 5*; see Number, Boolean, and PatternChars in grammar.peg
+syn match m3qlNumber '\%(^\|[[:space:]:(]\)\@<=-\=\%(\d*\.\)\=\d\+\%([[:alnum:]_.\-/\\{}\[\]*?,^$]\)\@!'
+syn match m3qlBoolean '\%(^\|[[:space:]:(]\)\@<=\%(true\|false\)\%([[:alnum:]_.\-/\\{}\[\]*?,^$]\)\@!'
 
 " Regions
 syn match m3qlComment "#.*$" contains=m3qlTodo
@@ -113,6 +117,8 @@ let b:current_syntax = 'm3ql'
 " Apply semantics
 hi def link m3qlFunction Statement
 hi def link m3qlOperator Statement
+hi def link m3qlNumber Number
+hi def link m3qlBoolean Boolean
 hi def link m3qlComment Comment
 hi def link m3qlString String
 hi def link m3qlTodo Todo

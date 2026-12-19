@@ -103,6 +103,24 @@ call s:Check('m3qlSpecial', 'fetch name:x | sumSeries', '|')
 call s:Check('m3qlSpecial', 'm=(fetch name:x); m', ';')
 call s:Check('m3qlSpecial', 'fetch name:x', ':')
 
+" Numbers
+call s:Check('m3qlNumber', 'fetch name:x | transformNull 0', '0')
+call s:Check('m3qlNumber', 'fetch name:x | gt 12.5', '12.5')
+call s:Check('m3qlNumber', 'fetch name:x | gt .5', '.5')
+call s:Check('m3qlNumber', 'fetch name:x | gt -3', '-3')
+call s:Check('m3qlNumber', 'fetch name:x | head limit:10', '10')
+call s:Check('', 'fetch name:value1', '1')
+call s:Check('', 'fetch name:1abc', '1')
+call s:Check('', 'fetch name:5*', '5')
+call s:Check('', 'fetch name:a-1', '-1')
+call s:Check('', 'fetch name:1.2.3', '1.2.3')
+
+" Booleans
+call s:Check('m3qlBoolean', 'fetch name:x | showTags true', 'true')
+call s:Check('m3qlBoolean', 'fetch name:x | showTags names:false', 'false')
+call s:Check('', 'fetch name:trueish', 'trueish')
+call s:Check('', 'fetch name:x.true', 'true')
+
 " Strings
 call s:Check('m3qlString', 'fetch name:x | alias "a # b sumSeries"', '"a # b sumSeries"')
 call s:Check('m3qlString', 'fetch name:x | alias ""', '""')
