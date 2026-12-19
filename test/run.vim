@@ -99,6 +99,9 @@ call s:Check('', 'fetch name:a\b', 'a\b')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '=')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', '(')
 call s:Check('m3qlSpecial', 'identifier=(fetch name:requests)', ')')
+call s:Check('m3qlSpecial', 'fetch name:x | sumSeries', '|')
+call s:Check('m3qlSpecial', 'm=(fetch name:x); m', ';')
+call s:Check('m3qlSpecial', 'fetch name:x', ':')
 
 " Strings
 call s:Check('m3qlString', 'fetch name:x | alias "a # b sumSeries"', '"a # b sumSeries"')
