@@ -87,10 +87,16 @@ call s:Check('', 'fetch name:x | alias fetch', 'fetch', 2)
 call s:Check('', 'fetch name:x | sort max', 'max')
 call s:Check('', 'fetch name:x | alias a<b', '<')
 call s:Check('', 'fetch name:x | alias a>=b', '>')
-call s:Check('', 'fetch count:x', 'count')
+call s:Check('m3qlKeywordArgument', 'fetch count:x', 'count')
 
-" Tag names, plain values, and macro names are not highlighted
-call s:Check('', 'fetch name:requests', 'name')
+" Keyword argument names
+call s:Check('m3qlKeywordArgument', 'fetch name:requests', 'name')
+call s:Check('m3qlKeywordArgument', 'fetch service.name:x', 'service.name')
+call s:Check('m3qlKeywordArgument', 'fetch name : x', 'name')
+call s:Check('m3qlKeywordArgument', ['fetch name:x', '  type:y'], 'type')
+call s:Check('', 'fetch name:x | aliasByTags name', 'name', 2)
+
+" Plain values and macro names are not highlighted
 call s:Check('', 'fetch name:requests', 'requests')
 call s:Check('', 'identifier=(fetch name:requests)', 'identifier')
 call s:Check('', 'fetch name:a\b', 'a\b')
