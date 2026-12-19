@@ -87,6 +87,10 @@ call s:Check('', 'fetch name:x | alias fetch', 'fetch', 2)
 call s:Check('', 'fetch name:x | sort max', 'max')
 call s:Check('', 'fetch name:x | alias a<b', '<')
 call s:Check('', 'fetch name:x | alias a>=b', '>')
+call s:Check('', 'fetch name:x | == count', 'count')
+call s:Check('', 'fetch name:x | != max', 'max')
+call s:Check('', 'fetch name:x | <= sum', 'sum')
+call s:Check('m3qlFunction', 'm =sumSeries; fetch name:x | m', 'sumSeries')
 call s:Check('m3qlKeywordArgument', 'fetch count:x', 'count')
 
 " Keyword argument names
