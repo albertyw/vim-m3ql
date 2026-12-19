@@ -1,3 +1,8 @@
+# Copied for reference from
+# https://github.com/m3db/m3/blob/master/src/query/parser/m3ql/grammar.peg
+# Copyright (c) Uber Technologies, Inc. Licensed under the Apache License 2.0
+# https://github.com/m3db/m3/blob/master/LICENSE
+#
 # PE Grammar for M3QL
 #
 # Best viewed using 140 columns monospaced with tabs every 8.
