@@ -12,7 +12,8 @@ I recommend using Vim 8 or later, which includes a native third-party package ha
 ```bash
 mkdir -p ~/.vim/pack/$YOUR_DIRECTORY/start/
 cd ~/.vim/pack/$YOUR_DIRECTORY/start/
-git clone git@github.com:albertyw/vim-m3ql
+git clone https://github.com/albertyw/vim-m3ql.git
+# or, with SSH: git clone git@github.com:albertyw/vim-m3ql.git
 ```
 
 For Neovim, use `~/.local/share/nvim/site/pack/$YOUR_DIRECTORY/start/` instead.
