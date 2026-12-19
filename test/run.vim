@@ -94,6 +94,8 @@ call s:Check('m3qlKeywordArgument', 'fetch name:requests', 'name')
 call s:Check('m3qlKeywordArgument', 'fetch service.name:x', 'service.name')
 call s:Check('m3qlKeywordArgument', 'fetch name : x', 'name')
 call s:Check('m3qlKeywordArgument', ['fetch name:x', '  type:y'], 'type')
+call s:Check('m3qlKeywordArgument', 'fetch true:x', 'true')
+call s:Check('m3qlKeywordArgument', 'fetch false :x', 'false')
 call s:Check('', 'fetch name:x | aliasByTags name', 'name', 2)
 
 " Plain values and macro names are not highlighted

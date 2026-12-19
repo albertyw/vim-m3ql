@@ -99,12 +99,13 @@ syn match m3qlSpecial '[=()|;:]'
 syn match m3qlCall '\%(\%(^\|[|(=;]\)\s*\)\@<=\k\+\%(\k\|[.\-/\\]\)\@!' transparent contains=m3qlFunction
 " Operator functions, from OperatorSymbols in grammar.peg
 syn match m3qlOperator '\%(\%(^\|[|(=;]\)\s*\)\@<=\%(<=\|<\|==\|!=\|>=\|>\)'
-" Keyword argument names, from KeywordSpecifier in grammar.peg
-syn match m3qlKeywordArgument '\%(^\|[[:space:](]\)\@<=[[:alpha:]_][[:alnum:]_.\-/\\]*\ze\s*:'
 " Numbers and booleans are separate tokens, not parts of patterns like value1
 " or glob patterns like 5*; see Number, Boolean, and PatternChars in grammar.peg
 syn match m3qlNumber '\%(^\|[[:space:]:(]\)\@<=-\=\%(\d*\.\)\=\d\+\%([[:alnum:]_.\-/\\{}\[\]*?,^$]\)\@!'
 syn match m3qlBoolean '\%(^\|[[:space:]:(]\)\@<=\%(true\|false\)\%([[:alnum:]_.\-/\\{}\[\]*?,^$]\)\@!'
+" Keyword argument names, from KeywordSpecifier in grammar.peg.  Defined after
+" booleans so that it wins for true: and false:
+syn match m3qlKeywordArgument '\%(^\|[[:space:](]\)\@<=[[:alpha:]_][[:alnum:]_.\-/\\]*\ze\s*:'
 
 " Regions
 syn match m3qlComment "#.*$" contains=m3qlTodo
